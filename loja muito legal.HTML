@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Minha Loja Virtual</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: #171717;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+#cartButton {
+    background: #00b894;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* CONTEÚDO */
+
+main {
+    padding: 40px 7%;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h2 {
+    font-size: 34px;
+}
+
+/* PRODUTOS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+
+.image {
+    height: 160px;
+    background: #eef2f3;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 70px;
+}
+
+.product h3 {
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.add {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #0984e3;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add:hover {
+    background: #0769b5;
+}
+
+/* CARRINHO */
+
+.cart {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 390px;
+    max-width: 95%;
+    height: 100vh;
+    background: white;
+    z-index: 20;
+    padding: 25px;
+    box-shadow: -5px 0 25px rgba(0,0,0,.25);
+    transition: .3s;
+}
+
+.cart.open {
+    right: 0;
+}
+
+.cartHeader {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+#closeCart {
+    border: none;
+    background: #eee;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#cartItems {
+    height: 65%;
+    overflow-y: auto;
+}
+
+.cartItem {
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.quantity button {
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.remove {
+    border: none;
+    background: none;
+    color: red;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.cartFooter {
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+#checkout {
+    width: 100%;
+    margin-top: 15px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #00b894;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* JANELA DE CONFIRMAÇÃO */
+
+.success {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.78);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.success.show {
+    display: flex;
+}
+
+.successBox {
+    background: white;
+    width: 700px;
+    max-width: 100%;
+    padding: 50px 35px;
+    border-radius: 25px;
+    text-align: center;
+    border: 5px solid #00b894;
+    box-shadow: 0 15px 60px rgba(0,0,0,.4);
+    animation: aparecer .4s ease;
+}
+
+.check {
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    background: #00b894;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+    font-weight: bold;
+}
+
+.successBox h2 {
+    color: #00a884;
+    font-size: 40px;
+    margin: 25px 0 15px;
+}
+
+.successBox p {
+    font-size: 20px;
+    color: #555;
+}
+
+.successBox button {
+    margin-top: 20px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #0984e3;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+@keyframes aparecer {
+
+    from {
+        transform: scale(.7);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:900px) {
+
+    .products {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:550px) {
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>🛍️ Minha Loja</h1>
+
+    <button id="cartButton">
+        🛒 Carrinho (<span id="cartCount">0</span>)
+    </button>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+    <h2>Produtos em destaque</h2>
+
+    <p>
+        Escolha seus produtos e adicione ao carrinho.
+    </p>
+
+</section>
+
+
+<section class="products">
+
+
+<!-- PRODUTO 1 -->
+
+<article class="product">
+
+    <div class="image">
+        🎧
+    </div>
+
+    <h3>
+        Fone Bluetooth
+    </h3>
+
+    <p>
+        Fone sem fio de ótima qualidade.
+    </p>
+
+    <div class="price">
+        R$ 89,90
+    </div>
+
+    <button class="add"
+            onclick="addToCart(1)">
+
+        Adicionar ao carrinho
+
+    </button>
+
+</article>
+
+
+<!-- PRODUTO 2 -->
+
+<article class="product">
+
+    <div class="image">
+        ⌨️
+    </div>
+
+    <h3>
+        Teclado Gamer
+    </h3>
+
+    <p>
+        Teclado confortável para jogos.
+    </p>
+
+    <div class="price">
+        R$ 149,90
+    </div>
+
+    <button class="add"
+            onclick="addToCart(2)">
+
+        Adicionar ao carrinho
+
+    </button>
+
+</article>
+
+
+<!-- PRODUTO 3 -->
+
+<article class="product">
+
+    <div class="image">
+        🖱️
+    </div>
+
+    <h3>
+        Mouse Gamer
+    </h3>
+
+    <p>
+        Mouse rápido e preciso.
+    </p>
+
+    <div class="price">
+        R$ 99,90
+    </div>
+
+    <button class="add"
+            onclick="addToCart(3)">
+
+        Adicionar ao carrinho
+
+    </button>
+
+</article>
+
+
+<!-- PRODUTO 4 -->
+
+<article class="product">
+
+    <div class="image">
+        🎮
+    </div>
+
+    <h3>
+        Controle Gamer
+    </h3>
+
+    <p>
+        Controle confortável para jogar.
+    </p>
+
+    <div class="price">
+        R$ 179,90
+    </div>
+
+    <button class="add"
+            onclick="addToCart(4)">
+
+        Adicionar ao carrinho
+
+    </button>
+
+</article>
+
+</section>
+
+</main>
+
+
+<!-- CARRINHO -->
+
+<aside class="cart" id="cart">
+
+    <div class="cartHeader">
+
+        <h2>
+            🛒 Seu Carrinho
+        </h2>
+
+        <button id="closeCart">
+            ✕
+        </button>
+
+    </div>
+
+
+    <div id="cartItems"></div>
+
+
+    <div class="cartFooter">
+
+        <strong>
+            Total: R$
+            <span id="cartTotal">
+                0,00
+            </span>
+        </strong>
+
+        <button id="checkout"
+                onclick="checkout()">
+
+            FINALIZAR COMPRA
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- JANELA DE COMPRA FINALIZADA -->
+
+<div class="success"
+     id="success">
+
+    <div class="successBox">
+
+        <div class="check">
+            ✓
+        </div>
+
+        <h2>
+            SUA COMPRA FOI FINALIZADA!
+        </h2>
+
+        <p>
+            🎉 Tudo certo! Seu pedido foi confirmado com sucesso.
+        </p>
+
+        <button onclick="closeSuccess()">
+
+            Continuar comprando
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const products = {
+
+    1: {
+        name: "Fone Bluetooth",
+        price: 89.90,
+        icon: "🎧"
+    },
+
+    2: {
+        name: "Teclado Gamer",
+        price: 149.90,
+        icon: "⌨️"
+    },
+
+    3: {
+        name: "Mouse Gamer",
+        price: 99.90,
+        icon: "🖱️"
+    },
+
+    4: {
+        name: "Controle Gamer",
+        price: 179.90,
+        icon: "🎮"
+    }
+
+};
+
+
+let cart = [];
+
+
+/* ADICIONAR PRODUTO */
+
+function addToCart(id) {
+
+    let item =
+        cart.find(item => item.id === id);
+
+    if(item) {
+
+        item.quantity++;
+
+    } else {
+
+        cart.push({
+            id: id,
+            quantity: 1
+        });
+
+    }
+
+    updateCart();
+
+    document
+        .getElementById("cart")
+        .classList.add("open");
+
+}
+
+
+/* ALTERAR QUANTIDADE */
+
+function changeQuantity(id, amount) {
+
+    let item =
+        cart.find(item => item.id === id);
+
+    if(!item) return;
+
+    item.quantity += amount;
+
+    if(item.quantity <= 0) {
+
+        cart =
+            cart.filter(item => item.id !== id);
+
+    }
+
+    updateCart();
+
+}
+
+
+/* REMOVER */
+
+function removeItem(id) {
+
+    cart =
+        cart.filter(item => item.id !== id);
+
+    updateCart();
+
+}
+
+
+/* ATUALIZAR CARRINHO */
+
+function updateCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    const count =
+        cart.reduce(
+            (total,item) =>
+            total + item.quantity,
+            0
+        );
+
+
+    const total =
+        cart.reduce(
+            (total,item) =>
+            total +
+            products[item.id].price *
+            item.quantity,
+            0
+        );
+
+
+    document
+        .getElementById("cartCount")
+        .textContent = count;
+
+
+    document
+        .getElementById("cartTotal")
+        .textContent =
+        total
+        .toFixed(2)
+        .replace(".",",");
+
+
+    if(cart.length === 0) {
+
+        container.innerHTML =
+            "<p>Seu carrinho está vazio.</p>";
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        cart.map(item => {
+
+            const product =
+                products[item.id];
+
+            return `
+
+            <div class="cartItem">
+
+                <h3>
+                    ${product.icon}
+                    ${product.name}
+                </h3>
+
+                <p>
+                    R$
+                    ${product.price
+                        .toFixed(2)
+                        .replace(".",",")}
+                </p>
+
+                <div class="quantity">
+
+                    <button
+                        onclick="changeQuantity(${item.id},-1)">
+
+                        −
+
+                    </button>
+
+                    ${item.quantity}
+
+                    <button
+                        onclick="changeQuantity(${item.id},1)">
+
+                        +
+
+                    </button>
+
+                </div>
+
+                <button
+                    class="remove"
+                    onclick="removeItem(${item.id})">
+
+                    Remover
+
+                </button>
+
+            </div>
+
+            `;
+
+        }).join("");
+
+}
+
+
+/* ABRIR CARRINHO */
+
+document
+    .getElementById("cartButton")
+    .onclick = function() {
+
+        document
+            .getElementById("cart")
+            .classList.add("open");
+
+    };
+
+
+/* FECHAR CARRINHO */
+
+document
+    .getElementById("closeCart")
+    .onclick = function() {
+
+        document
+            .getElementById("cart")
+            .classList.remove("open");
+
+    };
+
+
+/* FINALIZAR COMPRA */
+
+function checkout() {
+
+    if(cart.length === 0) {
+
+        alert(
+            "Seu carrinho está vazio!"
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Limpa o carrinho
+    */
+
+    cart = [];
+
+    updateCart();
+
+
+    /*
+       Fecha o carrinho
+    */
+
+    document
+        .getElementById("cart")
+        .classList.remove("open");
+
+
+    /*
+       MOSTRA A JANELA
+    */
+
+    document
+        .getElementById("success")
+        .classList.add("show");
+
+}
+
+
+/* FECHAR JANELA */
+
+function closeSuccess() {
+
+    document
+        .getElementById("success")
+        .classList.remove("show");
+
+}
+
+
+updateCart();
+
+</script>
+
+</body>
+</html>
